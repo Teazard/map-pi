@@ -27,8 +27,8 @@ Un outil simple pour gérer et afficher des battlemaps et des sons pendant vos p
 1. Clonez ce dépôt sur votre Raspberry Pi :
 
    ```bash
-   git clone https://github.com/votre_utilisateur/dnd-battlemap-controller.git
-   cd dnd-battlemap-controller
+   git clone https://github.com/Teazard/map-pi.git
+   cd map-pi
    ```
 
 2. Installez les dépendances :
