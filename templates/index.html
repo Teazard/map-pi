@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Battlemap Controller</title>
+    <style>
+        .button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+        .dropzone { border: 2px dashed #ccc; padding: 20px; margin: 10px; text-align: center; }
+        .file-list { margin: 10px 0; }
+        .file-item { display: flex; justify-content: space-between; align-items: center; padding: 5px; border-bottom: 1px solid #eee; }
+        .delete-btn { color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Battlemap Controller</h1>
+
+    <h2>Maps</h2>
+    <div class="file-list">
+        {% for map in maps %}
+        <div class="file-item">
+            <a href="/show_map/{{ map }}"><button class="button">{{ map.replace('_', ' ').replace('.jpg', '').replace('.png', '') }}</button></a>
+            <form method="post" action="/delete" style="display: inline;">
+                <input type="hidden" name="map" value="{{ map }}">
+                <button type="submit" class="delete-btn">❌</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Sons</h2>
+    <div class="file-list">
+        {% for sound in sounds %}
+        <div class="file-item">
+            <a href="/play_sound/{{ sound }}"><button class="button">{{ sound.replace('_', ' ').replace('.mp3', '').replace('.wav', '') }}</button></a>
+            <form method="post" action="/delete" style="display: inline;">
+                <input type="hidden" name="sound" value="{{ sound }}">
+                <button type="submit" class="delete-btn">❌</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Upload</h2>
+    <form method="post" enctype="multipart/form-data" action="/upload">
+        <div class="dropzone" id="mapDropzone">
+            <p>Glisser-déposer une map ici ou cliquer pour sélectionner</p>
+            <input type="file" name="map" accept="image/*" id="mapInput" style="display: none;">
+        </div>
+        <div class="dropzone" id="soundDropzone">
+            <p>Glisser-déposer un son ici ou cliquer pour sélectionner</p>
+            <input type="file" name="sound" accept="audio/*" id="soundInput" style="display: none;">
+        </div>
+        <button type="submit" class="button">Uploader</button>
+    </form>
+
+    <script>
+        // Drag & Drop pour les maps
+        const mapDropzone = document.getElementById('mapDropzone');
+        const mapInput = document.getElementById('mapInput');
+        mapDropzone.addEventListener('click', () => mapInput.click());
+        mapDropzone.addEventListener('dragover', (e) => { e.preventDefault(); mapDropzone.style.borderColor = 'blue'; });
+        mapDropzone.addEventListener('dragleave', () => { mapDropzone.style.borderColor = '#ccc'; });
+        mapDropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            mapDropzone.style.borderColor = '#ccc';
+            if (e.dataTransfer.files.length) {
+                mapInput.files = e.dataTransfer.files;
+            }
+        });
+
+        // Drag & Drop pour les sons
+        const soundDropzone = document.getElementById('soundDropzone');
+        const soundInput = document.getElementById('soundInput');
+        soundDropzone.addEventListener('click', () => soundInput.click());
+        soundDropzone.addEventListener('dragover', (e) => { e.preventDefault(); soundDropzone.style.borderColor = 'blue'; });
+        soundDropzone.addEventListener('dragleave', () => { soundDropzone.style.borderColor = '#ccc'; });
+        soundDropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            soundDropzone.style.borderColor = '#ccc';
+            if (e.dataTransfer.files.length) {
+                soundInput.files = e.dataTransfer.files;
+            }
+        });
+    </script>
+</body>
+</html>
